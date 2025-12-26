@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women | G&P Boutique</title>
+
+<style>
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', Arial, sans-serif;
+}
+
+body{
+  background:#fae4e7;
+  color:#333;
+  scroll-behavior:smooth;
+}
+
+/* ================= NAVBAR ================= */
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:pink;
+  z-index:1000;
+}
+
+.nav-container{
+  max-width:1300px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:18px;
+}
+
+.logo img{
+  width:36px;
+  height:36px;
+  object-fit:contain;
+}
+
+/* MENU DESKTOP */
+.menu{
+  display:flex;
+  gap:28px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.menu a.active{
+  color:#d1005c;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:70vh;
+  margin-top:80px;
+  background:
+    linear-gradient(to right, rgba(255,255,255,.9), rgba(255,255,255,.3)),
+    url(Gita2.jpeg);
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+}
+
+.hero-content{
+  max-width:1300px;
+  margin:auto;
+  padding:0 20px;
+}
+
+.hero h1{
+  font-size:48px;
+  max-width:520px;
+  line-height:1.2;
+}
+
+/* ================= SECTION ================= */
+.section{
+  max-width:1300px;
+  margin:auto;
+  padding:80px 20px;
+}
+
+.section h2{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:25px;
+}
+
+/* ================= SEARCH ================= */
+.search-box{
+  max-width:420px;
+  margin:0 auto;
+  padding: 15px 0;
+}
+
+
+.search-box input{
+  width:100%;
+  padding:14px 20px;
+  border:none;
+  border-radius:30px;
+  outline:none;
+  font-size:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.search-wrapper{
+  position: sticky;
+  top: 75px;                 /* pas di bawah navbar */
+  z-index: 300;
+  margin-bottom: 40px;       /* jarak ke produk */
+}
+
+
+
+/* ================= PRODUCTS GRID ================= */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:40px;
+  justify-items:center; /* penting: pusatkan saat hasil search 1 */
+}
+
+.product{
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.product.show{
+  opacity: 1;
+  transform: translateY(0);
+  transition: .6s ease;
+}
+
+
+/* ================= CARD ================= */
+.product{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  transition:.4s ease;
+
+  max-width:320px;   /* KUNCI UKURAN CARD */
+  width:100%;
+  margin:auto;
+}
+
+/* ================= IMAGE ================= */
+.product img{
+  width:100%;
+  height:240px;       /* KUNCI TINGGI GAMBAR */
+  max-height:240px;
+  object-fit:cover;
+  transition:.4s ease;
+}
+
+/* HOVER EFFECT (AMAN, TIDAK MEMBESAR SAAT SEARCH) */
+.product:hover img{
+  transform:scale(1.06);
+}
+
+/* ================= INFO ================= */
+.product-info{
+  padding:22px;
+  text-align:center;
+}
+
+.product-info h3{
+  font-size:16px;
+  margin-bottom:6px;
+  text-transform:capitalize;
+}
+
+.price{
+  color:#d1005c;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+
+/* BUTTON */
+.btn-detail{
+  display:inline-block;
+  width:100%;
+  padding:12px 0;
+  background:#be0156;
+  color:#fff;
+  text-decoration:none;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn-detail:hover{
+  background:#a0004a;
+}
+
+/* ================= SCROLL TOP ================= */
+#scrollTop{
+  position:fixed;
+  right:25px;
+  bottom:25px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  border:none;
+  background:#d1005c;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  display:none;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .hero h1{
+    font-size:32px;
+  }
+  .menu{
+    gap:16px;
+  }
+
+  .products{
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .product img{
+    height: 260px;
+  }
+
+  .search-wrapper{
+    top: 70px;
+  }
+
+  .hamburger{
+    display:block;
+  }
+
+  .menu{
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    background:#fff;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    padding:20px 0;
+    display:none;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+  }
+
+  .menu.show{
+    display:flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="logo.jpg" alt="G&P Boutique">
+      <span>G&P</span>
+    </div>
+
+    <!-- HAMBURGER -->
+    <div class="hamburger" id="hamburger">
+      ☰
+    </div>
+
+    <!-- MENU -->
+    <div class="menu" id="menu">
+      <a href="index.html">Home</a>
+      <a href="women.html" class="active">Women</a>
+      <a href="men.html">Men</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Elegance Made<br>For Every Woman</h1>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section">
+  <h2>Women Collection</h2>
+
+  <!-- SEARCH (STICKY) -->
+  <div class="search-wrapper">
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Cari produk favoritmu...">
+    </div>
+  </div>
+
+  <div class="products" id="productList">
+
+
+    <!-- PRODUCTS 1 -->
+
+    <div class="product">
+      <img src="cewe1.jpeg">
+      <div class="product-info">
+        <h3>cool women's shirts</h3>
+        <div class="price">Rp 650.000</div>
+        <a href="view1women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 2 -->
+
+    <div class="product">
+      <img src="cewe2.jpg">
+      <div class="product-info">
+        <h3>luxury blazer</h3>
+        <div class="price">Rp 1.450.000</div>
+        <a href="view2women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 3 -->
+
+    <div class="product">
+      <img src="cewe3.jpg">
+      <div class="product-info">
+        <h3>interesting impression</h3>
+        <div class="price">Rp 750.000</div>
+        <a href="view3women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 4 -->
+
+    <div class="product">
+      <img src="cewe4.jpg">
+      <div class="product-info">
+        <h3>looks beautiful</h3>
+        <div class="price">Rp 450.000</div>
+        <a href="view4women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 5 -->
+
+    <div class="product">
+      <img src="cewe5.jpg">
+      <div class="product-info">
+        <h3>very beautiful</h3>
+        <div class="price">Rp 750.000</div>
+        <a href="view5women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 6 -->
+
+    <div class="product">
+      <img src="cewe6.webp">
+      <div class="product-info">
+        <h3>beautiful clothes</h3>
+        <div class="price">Rp 850.000</div>
+        <a href="view6women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 7 -->
+
+    <div class="product">
+      <img src="cewe7.webp">
+      <div class="product-info">
+        <h3>charming clothes</h3>
+        <div class="price">Rp 500.000</div>
+        <a href="view7women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 8 -->
+
+    <div class="product">
+      <img src="cewe8.jpg">
+      <div class="product-info">
+        <h3>brown clothes</h3>
+        <div class="price">Rp 930.000</div>
+        <a href="view8women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 9 -->
+
+    <div class="product">
+      <img src="cewe9.jfif">
+      <div class="product-info">
+        <h3>blue clothes</h3>
+        <div class="price">Rp 730.000</div>
+        <a href="view9women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 10 -->
+
+    <div class="product">
+      <img src="cewe10.webp">
+      <div class="product-info">
+        <h3>black clothes</h3>
+        <div class="price">Rp 330.000</div>
+        <a href="view10women.html" class="btn-detail">View Detail</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTS 11 -->
+
+    <div class="product">
+      <img src="cewe11.jpg">
+      <div class="product-info">
+        <h3>brown clothes</h3>
+        <div class="price">Rp 230.000</div>
+        <a href="view11women.html" class="btn-detail">View Detail</a>     
+      </div>
+    </div>
+
+    <!-- PRODUCTS 12 -->
+
+    <div class="product">
+      <img src="cewe12.webp">
+      <div class="product-info">
+        <h3>cream clothes</h3>
+        <div class="price">Rp 190.000</div>
+        <a href="view12women.html" class="btn-detail">View Detail</a>      
+      </div>
+    </div>
+
+    <!-- PRODUCTS 13 -->
+
+    <div class="product">
+      <img src="cewe13.jpg">
+      <div class="product-info">
+        <h3>white clothes</h3>
+        <div class="price">Rp 250.000</div>
+        <a href="view13women.html" class="btn-detail">View Detail</a>     
+      </div>
+    </div>
+
+    <!-- PRODUCTS 14 -->
+
+    <div class="product">
+      <img src="cewe14.webp">
+      <div class="product-info">
+        <h3>grown clothes</h3>
+        <div class="price">Rp 220.000</div>
+        <a href="view14women.html" class="btn-detail">View Detail</a>          
+      </div>
+    </div>
+
+    <!-- PRODUCTS 15 -->
+
+    <div class="product">
+      <img src="cewe15.jpeg">
+      <div class="product-info">
+        <h3>pink clothes</h3>
+        <div class="price">Rp 260.000</div>
+        <a href="view15women.html" class="btn-detail">View Detail</a>    
+      </div>
+    </div>
+
+    <!-- PRODUCTS 16 -->
+
+    <div class="product">
+      <img src="cewe16.webp">
+      <div class="product-info">
+        <h3>whiteblack28 clothes</h3>
+        <div class="price">Rp 520.000</div>
+        <a href="view16women.html" class="btn-detail">View Detail</a>        
+      </div>
+    </div>
+
+    <!-- PRODUCTS 17 -->
+
+    <div class="product">
+      <img src="cewe17.webp">
+      <div class="product-info">
+        <h3>whiteblack07 clothes</h3>
+        <div class="price">Rp 480.000</div>
+        <a href="view17women.html" class="btn-detail">View Detail</a>        
+      </div>
+    </div>
+
+    <!-- PRODUCTS 18 -->
+
+    <div class="product">
+      <img src="cewe18.webp">
+      <div class="product-info">
+        <h3>blackG&P clothes</h3>
+        <div class="price">Rp 990.000</div>
+        <a href="view18women.html" class="btn-detail">View Detail</a>     
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<button id="scrollTop">↑</button>
+
+<script>
+// ================= ANIMATION ON SCROLL =================
+const products = document.querySelectorAll('.product');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+
+products.forEach(item => observer.observe(item));
+
+// ================= SEARCH =================
+const search = document.getElementById('search');
+search.addEventListener('keyup', () => {
+  const keyword = search.value.toLowerCase();
+  products.forEach(product => {
+    const title = product.querySelector('h3').innerText.toLowerCase();
+    product.style.display = title.includes(keyword) ? "" : "none";
+  });
+});
+
+// ================= SCROLL TOP =================
+const scrollTopBtn = document.getElementById('scrollTop');
+
+window.addEventListener('scroll', () => {
+  scrollTopBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+</script>
+
+</body>
+</html>

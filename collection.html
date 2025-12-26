@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Shop Collection | G&P Boutique</title>
+<link rel="icon" type="image/png" href="logo.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#f9dfc2;
+  color:#130808;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:sticky;
+  top:0;
+  background:#aeadad;
+  padding:20px 80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:100;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:900;
+  font-size:20px;
+}
+
+/* MENU */
+.menu{
+  display:flex;
+  gap:40px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#494949;
+  font-weight:700;
+  position:relative;
+}
+
+.menu a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0;
+  height:2px;
+  background:#d1005c;
+  transition:.3s;
+}
+
+.menu a:hover{
+  color:#d1005c;
+}
+
+.menu a:hover::after{
+  width:100%;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* ================= HEADER ================= */
+.shop-header{
+  text-align:center;
+  padding:90px 20px 50px;
+}
+
+.shop-header h1{
+  font-size:42px;
+}
+
+.shop-header p{
+  margin-top:10px;
+  color:#777;
+}
+
+/* ================= PRODUCTS ================= */
+.products{
+  max-width:1400px;
+  margin:auto;
+  padding:40px 20px 80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.product-card{
+  background:#f0bbbb;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,.05);
+  transition:.3s;
+}
+
+.product-card:hover{
+  transform:translateY(-8px);
+}
+
+.product-card img{
+  width:100%;
+  height:450px;
+  object-fit:cover;
+}
+
+.product-card h3{
+  padding:16px 20px 4px;
+}
+
+.product-card p{
+  padding:0 20px;
+  color:#fe0101;
+}
+
+.btn-detail {
+  display: inline-block;
+  width: calc(100% - 40px);
+  margin: 20px;
+  padding: 12px 0;
+
+  background: #be0156;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.btn-detail:hover {
+  background: #b0004d;
+  transform: translateY(-2px);
+}
+
+.btn-detail:active {
+  transform: scale(0.98);
+}
+
+
+
+/* ================= FOOTER ================= */
+footer{
+  background:#111;
+  color:#aaa;
+  text-align:center;
+  padding:40px 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+
+  .navbar{
+    padding:20px;
+    flex-wrap:wrap;
+  }
+
+  .hamburger{
+    display:block;
+  }
+
+  .menu{
+    width:100%;
+    flex-direction:column;
+    gap:20px;
+    background:#aeadad;
+    padding:20px;
+    display:none;
+  }
+
+  .menu.active{
+    display:flex;
+  }
+
+  .shop-header h1{
+    font-size:32px;
+  }
+
+  .product-card img{
+    height:300px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" width="40">
+    <span>G&P</span>
+  </div>
+
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="women.html">Women</a>
+    <a href="men.html">Men</a>
+    <a href="boutique.html">Boutique</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header class="shop-header">
+  <h1>Shop Collection</h1>
+  <p>Koleksi butik eksklusif G&P — modern, elegan, dan premium</p>
+</header>
+
+<!-- PRODUCTS -->
+<section class="products">
+
+  <div class="product-card">
+    <img src="dress 1.jpg">
+    <h3>Elegant Dress</h3>
+    <p>Rp 750.000</p>
+    <a href="view1collection.html" class="btn-detail">View Detail</a>
+  </div>
+
+  <div class="product-card">
+    <img src="modern2.webp">
+    <h3>Modern Blazer</h3>
+    <p>Rp 1.200.000</p>
+    <a href="view2collection.html" class="btn-detail">View Detail</a>
+  </div>
+
+  <div class="product-card">
+    <img src="premium shirt.avif">
+    <h3>Premium Shirt</h3>
+    <p>Rp 580.000</p>
+    <a href="view3collection.html" class="btn-detail">View Detail</a>
+  </div>
+
+  <div class="product-card">
+    <img src="urban.jpg">
+    <h3>Urban Pants</h3>
+    <p>Rp 690.000</p>
+    <a href="view4collection.html" class="btn-detail">View Detail</a>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2025 G&P Boutique. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

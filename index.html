@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G&P BOUTIQUE STORE</title>
+<link rel="icon" type="image/png" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#111;
+}
+
+/* ================= HEADER ================= */
+header{
+  background:#d2d2d2;
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:900;
+  font-size:20px;
+}
+
+/* MENU */
+.menu{
+  display:flex;
+  gap:40px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#000;
+  font-weight:700;
+  position:relative;
+}
+
+.menu a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0;
+  height:2px;
+  background:#d1005c;
+  transition:.3s;
+}
+
+.menu a:hover{
+  color:#d1005c;
+}
+
+.menu a:hover::after{
+  width:100%;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* ================= HERO ================= */
+.hero{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  padding:40px;
+  background:#999;
+}
+
+.img-content{
+  flex:1;
+}
+
+.img-content img{
+  width:100%;
+  height:50vh;
+  object-fit:cover;
+  border-radius:30px;
+}
+
+.hero-box{
+  flex:1;
+  background:rgba(13,13,13,0.75);
+  color:#fff;
+  padding:40px;
+  border-radius:50px;
+}
+
+.hero-box h2{
+  font-size:36px;
+  margin-bottom:50px;
+}
+
+.hero-box p{
+  margin-bottom:50px;
+  line-height:1.6;
+}
+
+.btn{
+  display:inline-block;
+  padding:16px 28px;
+  background:#c7a3b3;
+  color:#fff;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:600;
+}
+
+.btn:hover{
+  background:#e8b9e8;
+}
+
+/* ================= ANIMASI ================= */
+.fade-slide{
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeUp 1s forwards;
+}
+
+.fade-delay-1{animation-delay:.3s}
+.fade-delay-2{animation-delay:.6s}
+.fade-delay-3{animation-delay:.9s}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= SECTION ================= */
+section{
+  padding:90px 80px;
+}
+
+.section-title{
+  text-align:center;
+  font-size:36px;
+  font-weight:800;
+  margin-bottom:70px;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.product{
+  border:1px solid #eee;
+  padding:20px;
+  text-align:center;
+  transition:.3s;
+}
+
+.product:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(0,0,0,.1);
+}
+
+.product img{
+  width:100%;
+  height:450px;
+  object-fit:cover;
+  margin-bottom:15px;
+}
+
+/* LOOKBOOK */
+.lookbook{
+  background:#f7f7f7;
+}
+
+.lookbook-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.lookbook-grid img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  color:#fff;
+  text-align:center;
+  padding:40px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+
+  header{
+    flex-wrap:wrap;
+  }
+
+  .hamburger{
+    display:block;
+  }
+
+  .menu{
+    width:100%;
+    flex-direction:column;
+    gap:20px;
+    background:#d2d2d2;
+    padding:20px;
+    display:none;
+  }
+
+  .menu.active{
+    display:flex;
+  }
+
+  .hero{
+    flex-direction:column;
+    padding:30px 20px;
+  }
+
+  .img-content img{
+    height:280px;
+  }
+
+  .hero-box{
+    text-align:center;
+  }
+
+  section{
+    padding:60px 20px;
+  }
+
+  .section-title{
+    font-size:26px;
+  }
+
+  .product img{
+    height:320px;
+  }
+
+  .lookbook-grid img{
+    height:280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.jpg" width="40">
+    <span>G&P</span>
+  </div>
+
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="women.html">Women</a>
+    <a href="men.html">Men</a>
+    <a href="boutique.html">Boutique</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="img-content">
+    <img src="baju.jpg">
+  </div>
+
+  <div class="hero-box">
+    <h2 class="fade-slide fade-delay-1">Modern Boutique<br>Redefined</h2>
+    <p class="fade-slide fade-delay-2">
+      Koleksi butik eksklusif dari G&P. Elegan, modern, dan premium untuk gaya hidup urban.
+    </p>
+    <a href="collection.html" class="btn fade-slide fade-delay-3">Shop Collection</a>
+  </div>
+</section>
+
+<section>
+  <h3 class="section-title">New Arrivals</h3>
+  <div class="products">
+    <div class="product">
+      <img src="Gita2.jpeg">
+      <h4>Elegant Dress</h4>
+      <span>Rp 1.250.000</span>
+    </div>
+    <div class="product">
+      <img src="Gita1.jpeg">
+      <h4>Luxury Blazer</h4>
+      <span>Rp 1.450.000</span>
+    </div>
+    <div class="product">
+      <img src="Gita3.jpeg">
+      <h4>Signature Outfit</h4>
+      <span>Rp 1.150.000</span>
+    </div>
+  </div>
+</section>
+
+<section class="lookbook">
+  <h3 class="section-title">G&P Lookbook</h3>
+  <div class="lookbook-grid">
+    <img src="paul1.jpeg">
+    <img src="paul2.jpeg">
+    <img src="paul3.jpeg">
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 G&P Boutique. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

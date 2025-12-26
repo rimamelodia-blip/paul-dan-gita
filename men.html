@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Men | C&P Boutique</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background: #9E7B54;
+  color: rgb(214, 214, 214);
+}
+
+/* NAVBAR */
+.menu{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display:flex;
+  justify-content:flex-end;
+  gap:30px;
+  padding:20px 80px;
+  background: rgb(10, 10, 10);
+  border-bottom:1px solid #eee;
+}
+
+
+.menu a{
+  text-decoration:none;
+  color:#aaa;
+  font-weight:500;
+  position:relative;
+}
+
+.menu a.active{
+  color:#fff;
+  font-weight:600;
+}
+
+.menu a.active::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:100%;
+  height:2px;
+  background:#d1005c;
+}
+
+/* HERO */
+.hero{
+  height:70vh;
+  background:
+    linear-gradient(to right, rgba(0,0,0,.8), rgba(0,0,0,.3)),
+    url(rilex.jpg);
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  padding:0 80px;
+}
+
+.hero h1{
+  font-size:48px;
+  max-width:600px;
+  line-height:1.2;
+}
+
+/* SECTION */
+.section{
+  padding:80px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.section h2{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:50px;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.product{
+  background:#1a1a1a;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  transition:0.3s;
+}
+
+.product:hover{
+  transform:translateY(-10px);
+}
+
+.product img{
+  width:100%;
+  height:330px;
+  object-fit:cover;
+  filter:grayscale(20%);
+}
+
+.product-info{
+  padding:20px;
+}
+
+.product-info h3{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.product-info .price{
+  color:#d1005c;
+  font-weight:600;
+  margin-bottom:15px;
+}
+
+/* BUTTON */
+.order-btn{
+  display:block;
+  text-align:center;
+  background:#fff;
+  color:#000;
+  padding:12px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.order-btn:hover{
+  background:#d1005c;
+  color:#fff;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .menu{padding:20px;flex-wrap:wrap}
+  .hero{padding:0 20px}
+  .hero h1{font-size:36px}
+  .section{padding:40px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="menu">
+  <a href="index.html">Home</a>
+  <a href="women.html">Women</a>
+  <a href="men.html" class="active">Men</a>
+  <a href="boutique.html">Boutique</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Strong Style<br>Modern Identity</h1>
+</section>
+
+<!-- MEN COLLECTION -->
+<section class="section">
+  <h2>Men Collection</h2>
+
+  <div class="products">
+
+    <!-- PRODUCT 1 -->
+    <div class="product">
+      <img src="cowo1.jpg">
+      <div class="product-info">
+        <h3>modern clothes</h3>
+        <div class="price">Rp 350.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Modern%20Clothes%0A%F0%9F%92%B0%20Rp%20350.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="product">
+      <img src="cowo2.jpeg">
+      <div class="product-info">
+        <h3>cool jacket</h3>
+        <div class="price">Rp 550.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Cool%20jacket%0A%F0%9F%92%B0%20Rp%550.000.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="product">
+      <img src="cowo3.jpg">
+      <div class="product-info">
+        <h3>handsome jacket</h3>
+        <div class="price">Rp 650.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20handsome%20jacket%0A%F0%9F%92%B0%20Rp%20650.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 4 -->
+    <div class="product">
+      <img src="cowo4.jpg">
+      <div class="product-info">
+        <h3>cool clothes</h3>
+        <div class="price">Rp 300.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Cool%20Clothes%0A%F0%9F%92%B0%20Rp%20300.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 5 -->
+    <div class="product">
+      <img src="cowo5.jpg">
+      <div class="product-info">
+        <h3>crazy jacket</h3>
+        <div class="price">Rp 420.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Crazy%20Jacket%0A%F0%9F%92%B0%20Rp%20420.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 6 -->
+    <div class="product">
+      <img src="cowo6.webp">
+      <div class="product-info">
+        <h3>green clothes</h3>
+        <div class="price">Rp 370.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Green%20Clothes%0A%F0%9F%92%B0%20Rp%20370.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 7 -->
+    <div class="product">
+      <img src="cowo7.jpg">
+      <div class="product-info">
+        <h3>cool men's jacket</h3>
+        <div class="price">Rp 470.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Cool men's%20Jacket%0A%F0%9F%92%B0%20Rp%20470.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 8 -->
+    <div class="product">
+      <img src="cowo8.jpg">
+      <div class="product-info">
+        <h3>cool men's clothes</h3>
+        <div class="price">Rp 380.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Cool men's%20Clothes%0A%F0%9F%92%B0%20Rp%20380.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 9 -->
+    <div class="product">
+      <img src="cowo9.jpg">
+      <div class="product-info">
+        <h3>white shirt</h3>
+        <div class="price">Rp 270.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Whites%20shirt%0A%F0%9F%92%B0%20Rp%20380.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 10 -->
+    <div class="product">
+      <img src="cowo10.jpg">
+      <div class="product-info">
+        <h3>skull suit</h3>
+        <div class="price">Rp 250.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Skull%20suit%0A%F0%9F%92%B0%20Rp%20250.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 11 -->
+    <div class="product">
+      <img src="cowo11.webp">
+      <div class="product-info">
+        <h3>black and white clothes</h3>
+        <div class="price">Rp 250.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Black and%20white clothes%0A%F0%9F%92%B0%20Rp%20250.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 12 -->
+    <div class="product">
+      <img src="cowo12.jpg">
+      <div class="product-info">
+        <h3>yellow and white clothes</h3>
+        <div class="price">Rp 210.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20Yellow and and%20white clothes%0A%F0%9F%92%B0%20Rp%20210.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+    <!-- PRODUCT 13 -->
+    <div class="product">
+      <img src="cowo13.webp">
+      <div class="product-info">
+        <h3>maroon clothes</h3>
+        <div class="price">Rp 110.000</div>
+
+         <a 
+            class="order-btn"
+            href="https://wa.me/6287857171166?text=Halo%20Admin%20G%26P%20Boutique%20%F0%9F%8C%B8%0A%0ASaya%20ingin%20melakukan%20pemesanan%20produk%20berikut%3A%0A%0A%E2%9C%A8%20maroon%20clothes%0A%F0%9F%92%B0%20Rp%20110.000%0A%0AMohon%20informasi%20terkait%20ketersediaan%20stok%2C%20ukuran%2C%20warna%2C%20dan%20pembayaran.%0A%0ATerima%20kasih%20atas%20bantuannya."
+            target="_blank">
+            Pesan Sekarang
+         </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
